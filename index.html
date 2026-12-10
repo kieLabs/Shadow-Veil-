@@ -23,7 +23,7 @@
       width: 100dvw;
       height: 100dvh;
       overflow: hidden;
-      background: #041311;
+      background: #031210;
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
     #gameContainer {
@@ -32,53 +32,108 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #041311;
+      background: #031210;
     }
     canvas {
       display: block;
       width: 100%;
       height: 100%;
     }
+
+    /* Instant Tap-to-Play Fullscreen Launcher Overlay */
+    #startOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: radial-gradient(circle at 50% 45%, rgba(8, 44, 38, 0.92), rgba(2, 12, 10, 0.97));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: opacity 0.3s ease;
+    }
+    #startOverlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .start-brand {
+      color: #6ee7b7;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+    .start-title {
+      color: #a7f3d0;
+      font-size: clamp(32px, 7vw, 56px);
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-shadow: 0 0 28px rgba(52, 211, 153, 0.55);
+    }
+    .start-btn {
+      margin-top: 8px;
+      padding: 16px 42px;
+      border-radius: 999px;
+      border: 2px solid #6ee7b7;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #021c16;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.55);
+      animation: pulseBtn 1.8s infinite ease-in-out;
+    }
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* Top HUD */
     #hud {
       position: fixed;
-      top: max(12px, env(safe-area-inset-top));
-      left: max(16px, env(safe-area-inset-left));
-      right: max(16px, env(safe-area-inset-right));
+      top: max(10px, env(safe-area-inset-top));
+      left: max(14px, env(safe-area-inset-left));
+      right: max(14px, env(safe-area-inset-right));
       display: flex;
       justify-content: space-between;
       align-items: center;
       pointer-events: none;
       z-index: 10;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .hud-pill {
-      background: rgba(6, 28, 25, 0.78);
-      border: 1.5px solid rgba(52, 211, 153, 0.4);
+      background: rgba(6, 28, 25, 0.8);
+      border: 1.5px solid rgba(52, 211, 153, 0.42);
       backdrop-filter: blur(8px);
       color: #a7f3d0;
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
     .hud-brand {
       color: #6ee7b7;
-      font-size: 12px;
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.3px;
       opacity: 0.9;
     }
     .stealth-badge {
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
-      transition: all 0.2s ease;
     }
     .stealth-hidden {
       background: rgba(16, 185, 129, 0.25);
@@ -93,17 +148,17 @@
     .hud-btn {
       pointer-events: auto;
       cursor: pointer;
-      background: rgba(6, 28, 25, 0.85);
-      border: 1.5px solid rgba(52, 211, 153, 0.45);
+      background: rgba(6, 28, 25, 0.86);
+      border: 1.5px solid rgba(52, 211, 153, 0.48);
       color: #a7f3d0;
-      padding: 9px 16px;
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       transition: 0.2s;
     }
     .hud-btn:hover, .hud-btn:active {
-      background: rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.32);
       border-color: #6ee7b7;
     }
 
@@ -111,13 +166,13 @@
     #levelModal {
       position: fixed;
       inset: 0;
-      background: rgba(3, 15, 13, 0.9);
+      background: rgba(3, 15, 13, 0.92);
       backdrop-filter: blur(10px);
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      z-index: 30;
+      z-index: 40;
       padding: 20px;
     }
     #levelModal.open {
@@ -136,7 +191,7 @@
       gap: 9px;
       width: 100%;
       max-width: 620px;
-      max-height: 62vh;
+      max-height: 60vh;
       overflow-y: auto;
       padding: 10px;
     }
@@ -152,7 +207,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: 0.15s;
     }
     .lvl-cell:hover, .lvl-cell.active {
       background: #10b981;
@@ -172,85 +226,82 @@
       cursor: pointer;
     }
 
-    /* Larger Touch Controls for Mobile & Tablet */
+    /* Double-Size Ergonomic Touch Controls with Proper Non-Overlapping Gap */
     #touchControls {
       position: fixed;
-      bottom: max(20px, env(safe-area-inset-bottom));
-      left: max(22px, env(safe-area-inset-left));
-      right: max(22px, env(safe-area-inset-right));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: max(20px, env(safe-area-inset-left));
+      right: max(20px, env(safe-area-inset-right));
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       pointer-events: none;
       z-index: 15;
+      gap: 24px;
     }
     .touch-group {
       display: flex;
-      gap: 18px;
+      align-items: center;
+      gap: clamp(20px, 3.8vw, 34px);
       pointer-events: auto;
+      flex-shrink: 0;
     }
     .t-btn {
-      width: 78px;
-      height: 78px;
+      width: clamp(92px, 19vh, 134px);
+      height: clamp(92px, 19vh, 134px);
       border-radius: 50%;
-      background: rgba(6, 34, 30, 0.68);
-      border: 2px solid rgba(52, 211, 153, 0.55);
+      background: rgba(6, 34, 30, 0.66);
+      border: 2.5px solid rgba(52, 211, 153, 0.6);
       color: #6ee7b7;
-      font-size: 26px;
-      font-weight: 800;
+      font-size: clamp(30px, 5vh, 44px);
+      font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
       backdrop-filter: blur(8px);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), inset 0 0 12px rgba(52, 211, 153, 0.15);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55), inset 0 0 16px rgba(52, 211, 153, 0.18);
       transition: transform 0.08s ease, background 0.1s ease;
+      cursor: pointer;
+    }
+    .t-btn-dash {
+      font-size: clamp(16px, 2.8vh, 22px);
+      letter-spacing: 1px;
     }
     .t-btn-jump {
-      width: 84px;
-      height: 84px;
-      font-size: 28px;
-      border-color: rgba(110, 231, 183, 0.7);
+      width: clamp(98px, 21vh, 144px);
+      height: clamp(98px, 21vh, 144px);
+      font-size: clamp(32px, 5.5vh, 48px);
+      border-color: rgba(110, 231, 183, 0.78);
     }
     .t-btn:active, .t-btn.pressed {
-      background: rgba(16, 185, 129, 0.42);
+      background: rgba(16, 185, 129, 0.45);
       border-color: #a7f3d0;
-      transform: scale(0.92);
-      box-shadow: 0 0 22px rgba(52, 211, 153, 0.6);
+      transform: scale(0.93);
+      box-shadow: 0 0 28px rgba(52, 211, 153, 0.7);
     }
 
-    /* Subtle Landscape Hint only if device is held vertically */
-    #rotateHint {
-      display: none;
-      position: fixed;
-      top: 58px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(6, 32, 28, 0.88);
-      border: 1px solid rgba(52, 211, 153, 0.5);
-      color: #6ee7b7;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      z-index: 20;
-      pointer-events: none;
-    }
-    @media (orientation: portrait) and (max-width: 900px) {
-      #rotateHint {
-        display: block;
+    /* Compact adjustment for very narrow portrait screens so buttons never overlap */
+    @media (max-width: 520px) {
+      .touch-group {
+        gap: 14px;
       }
       .t-btn {
-        width: 72px;
-        height: 72px;
-      }
-      .t-btn-jump {
         width: 78px;
         height: 78px;
+        font-size: 26px;
+      }
+      .t-btn-jump {
+        width: 84px;
+        height: 84px;
+        font-size: 28px;
+      }
+      .t-btn-dash {
+        font-size: 14px;
       }
     }
     @media (min-width: 1024px) and (pointer: fine) {
       #touchControls {
-        opacity: 0.4;
+        opacity: 0.38;
       }
       #touchControls:hover {
         opacity: 0.92;
@@ -260,6 +311,13 @@
 </head>
 <body>
   <div id="gameContainer">
+    <!-- Instant Fullscreen + Landscape Start Screen -->
+    <div id="startOverlay">
+      <div class="start-brand">Gamerkie Present</div>
+      <div class="start-title">SHADOW VEIL</div>
+      <button type="button" class="start-btn" id="playNowBtn">▶ PLAY FULLSCREEN</button>
+    </div>
+
     <div id="hud">
       <div class="hud-pill">
         <span class="hud-brand">Gamerkie Present</span>
@@ -267,14 +325,12 @@
         <span id="lvlText">LEVEL 1 / 50</span>
         <span id="stealthBadge" class="stealth-badge stealth-hidden">SHADOW VEIL</span>
       </div>
-      <div style="display:flex; gap:10px; align-items:center;">
+      <div style="display:flex; gap:8px; align-items:center;">
         <div class="hud-pill" id="shardsText">◈ 0 / 3</div>
         <button class="hud-btn" id="fsBtn" title="Toggle Fullscreen">⛶ FULL</button>
         <button class="hud-btn" id="levelSelectBtn">50 LEVELS</button>
       </div>
     </div>
-
-    <div id="rotateHint">↻ Best played in Landscape Fullscreen</div>
 
     <div id="levelModal">
       <div class="modal-header">SELECT STAGE (1 – 50)</div>
@@ -290,7 +346,7 @@
         <div class="t-btn" id="btnRight">▶</div>
       </div>
       <div class="touch-group">
-        <div class="t-btn" id="btnDash" style="font-size:15px; letter-spacing:0.5px;">DASH</div>
+        <div class="t-btn t-btn-dash" id="btnDash">DASH</div>
         <div class="t-btn t-btn-jump" id="btnJump">▲</div>
       </div>
     </div>
@@ -300,8 +356,9 @@
     const container = document.getElementById('gameContainer');
     const canvas = document.getElementById('game');
     const ctx = canvas.getContext('2d');
+    const startOverlay = document.getElementById('startOverlay');
 
-    // Virtual height ensures the entire level vertically fits on ANY screen without cropping
+    // Dynamic Virtual Viewport (Fits All Devices Without Cropping)
     const VIRTUAL_HEIGHT = 680;
     let viewW = 1200;
     let viewH = VIRTUAL_HEIGHT;
@@ -321,8 +378,7 @@
     window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 150));
     resizeCanvas();
 
-    // --- Auto Fullscreen & Landscape Lock on First Interaction ---
-    let autoFsAttempted = false;
+    // --- Fullscreen & Landscape Lock for Mobile, Tablet & PC ---
     async function enterFullScreenAndLandscape() {
       try {
         const el = document.documentElement;
@@ -333,23 +389,29 @@
             await el.webkitRequestFullscreen();
           }
         }
-        if (screen.orientation && screen.orientation.lock) {
+        // Lock Landscape on Mobile & Tablet
+        const isTouchDevice = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+        if (isTouchDevice && screen.orientation && screen.orientation.lock) {
           await screen.orientation.lock('landscape').catch(() => {});
         }
-      } catch (err) {
-        // Ignore if blocked by iframe sandbox or desktop policy
-      }
+      } catch (err) {}
       setTimeout(resizeCanvas, 120);
     }
 
-    function triggerFirstInteractionFs() {
-      if (!autoFsAttempted) {
-        autoFsAttempted = true;
-        enterFullScreenAndLandscape();
+    let gameStarted = false;
+    function startGameFullscreen() {
+      ensureAudio();
+      enterFullScreenAndLandscape();
+      if (!gameStarted) {
+        gameStarted = true;
+        startOverlay.classList.add('hidden');
       }
     }
-    window.addEventListener('pointerdown', triggerFirstInteractionFs, { passive: true });
-    window.addEventListener('keydown', triggerFirstInteractionFs, { passive: true });
+    startOverlay.addEventListener('click', startGameFullscreen);
+    startOverlay.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      startGameFullscreen();
+    }, { passive: false });
 
     document.getElementById('fsBtn').addEventListener('click', (e) => {
       e.stopPropagation();
@@ -390,7 +452,6 @@
         playTone(580, 880, 0.14, 'sine', 0.08);
         setTimeout(() => playTone(880, 1180, 0.18, 'sine', 0.07), 70);
       },
-      checkpoint: () => playTone(340, 620, 0.25, 'triangle', 0.06),
       respawn: () => playTone(300, 110, 0.32, 'sawtooth', 0.06),
       portal: () => {
         playTone(320, 640, 0.25, 'sine', 0.09);
@@ -438,6 +499,8 @@
       respawning: false,
       respawnTimer: 0,
       respawnTarget: { x: 120, y: 200 },
+      safeHistory: [], // Stores recent safe ground spots so respawn is right before where you died
+      invulnTimer: 0,
       trail: [],
       scarfPoints: []
     };
@@ -445,6 +508,7 @@
     // --- Input Handling ---
     const keys = { left: false, right: false, jump: false, dash: false };
     window.addEventListener('keydown', (e) => {
+      if (!gameStarted) startGameFullscreen();
       ensureAudio();
       if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = true;
       if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = true;
@@ -468,8 +532,8 @@
       const el = document.getElementById(id);
       const start = (e) => {
         e.preventDefault();
+        if (!gameStarted) startGameFullscreen();
         ensureAudio();
-        triggerFirstInteractionFs();
         keys[prop] = true;
         el.classList.add('pressed');
         if (onPress) onPress();
@@ -533,7 +597,6 @@
       const chains = [];
       const pillars = [];
       const shards = [];
-      const checkpoints = [];
 
       let curX = 60;
       let curY = 430;
@@ -552,7 +615,6 @@
       });
 
       const spawnPoint = { x: curX + 70, y: curY - 46 };
-      checkpoints.push({ x: spawnPoint.x, y: spawnPoint.y, activated: true });
 
       for (let bx = -100; bx < segmentCount * 240 + 600; bx += 190 + rand() * 140) {
         pillars.push({
@@ -607,14 +669,6 @@
             x: curX + platW * (0.2 + rand() * 0.6),
             len: 90 + rand() * 150,
             sway: rand() * Math.PI * 2
-          });
-        }
-
-        if (i > 0 && i % 5 === 0 && pType === 'solid') {
-          checkpoints.push({
-            x: curX + platW * 0.35,
-            y: curY - 44,
-            activated: false
           });
         }
 
@@ -690,6 +744,7 @@
       return {
         lvl,
         theme,
+        spawnPoint,
         platforms,
         lights,
         guards,
@@ -697,7 +752,6 @@
         chains,
         pillars,
         shards,
-        checkpoints,
         portal,
         maxFallY: 720
       };
@@ -707,8 +761,8 @@
       currentLevel = lvl;
       localStorage.setItem('shadowVeil_level', String(lvl));
       levelData = generateLevel(lvl);
-      const startCp = levelData.checkpoints[0];
-      resetPlayerTo(startCp.x, startCp.y, true);
+      player.safeHistory = [{ x: levelData.spawnPoint.x, y: levelData.spawnPoint.y }];
+      resetPlayerTo(levelData.spawnPoint.x, levelData.spawnPoint.y, true);
       updateHUD();
       buildLevelModal();
     }
@@ -721,6 +775,7 @@
       player.onGround = false;
       player.dashTimer = 0;
       player.respawning = false;
+      player.invulnTimer = 45; // Brief 0.75s safe grace period right after spawning
       player.respawnTarget = { x, y };
       player.trail = [];
       player.scarfPoints = Array.from({ length: 7 }, () => ({ x, y: y + 10 }));
@@ -730,10 +785,16 @@
       }
     }
 
+    // Respawn right at the last safe ground spot just before dying
     function triggerSmoothRespawn() {
       if (player.respawning) return;
       player.respawning = true;
-      player.respawnTimer = 26;
+      player.respawnTimer = 22;
+      const target =
+        player.safeHistory.length > 0
+          ? player.safeHistory[0] // Slightly earlier safe spot so you don't spawn inside the hazard
+          : levelData.spawnPoint;
+      player.respawnTarget = { x: target.x, y: target.y };
       SFX.respawn();
       spawnBurst(player.x + player.w / 2, player.y + player.h / 2, '#34d399', 24);
     }
@@ -847,8 +908,8 @@
 
       if (player.respawning) {
         player.respawnTimer--;
-        player.x += (player.respawnTarget.x - player.x) * 0.18;
-        player.y += (player.respawnTarget.y - player.y) * 0.18;
+        player.x += (player.respawnTarget.x - player.x) * 0.22;
+        player.y += (player.respawnTarget.y - player.y) * 0.22;
         if (player.respawnTimer <= 0) {
           resetPlayerTo(player.respawnTarget.x, player.respawnTarget.y, false);
           spawnBurst(player.x + player.w / 2, player.y + player.h / 2, '#6ee7b7', 16);
@@ -859,6 +920,7 @@
       }
 
       if (player.dashCooldown > 0) player.dashCooldown--;
+      if (player.invulnTimer > 0) player.invulnTimer--;
 
       if (player.dashTimer > 0) {
         player.dashTimer--;
@@ -890,6 +952,7 @@
 
       const wasOnGround = player.onGround;
       player.onGround = false;
+      let standingPlatform = null;
       player.y += player.vy;
 
       for (const p of levelData.platforms) {
@@ -899,6 +962,7 @@
             player.y = p.y - player.h;
             player.vy = 0;
             player.onGround = true;
+            standingPlatform = p;
             player.x += p.dx || 0;
           } else if (player.vy < 0) {
             player.y = p.y + p.h;
@@ -911,17 +975,10 @@
       else if (wasOnGround) player.coyoteTimer = 7;
       else if (player.coyoteTimer > 0) player.coyoteTimer--;
 
-      for (const cp of levelData.checkpoints) {
-        if (!cp.activated && Math.abs(player.x - cp.x) < 42 && Math.abs(player.y - cp.y) < 70) {
-          cp.activated = true;
-          player.respawnTarget = { x: cp.x, y: cp.y };
-          SFX.checkpoint();
-          spawnBurst(cp.x + 10, cp.y + 20, '#34d399', 14);
-        }
-      }
-
       const pxCenter = player.x + player.w * 0.5;
       const pyCenter = player.y + player.h * 0.5;
+
+      // Check Light Exposure
       let exposed = false;
       for (const l of levelData.lights) {
         if (isPointInLight(pxCenter, pyCenter, l)) {
@@ -933,38 +990,62 @@
       player.inShadow = !exposed;
       if (prevShadow !== player.inShadow) updateHUD();
 
-      if (exposed && player.dashTimer <= 0) {
-        triggerSmoothRespawn();
-        return;
-      }
-
-      for (const g of levelData.guards) {
-        g.x += g.vx;
-        if (g.x <= g.minX || g.x >= g.maxX) g.vx *= -1;
-        const dir = Math.sign(g.vx) || 1;
-        const distX = pxCenter - (g.x + 12);
-        const distY = Math.abs(pyCenter - (g.y + 18));
-
-        const inCone = dir > 0 ? distX > 0 && distX < g.visionRange : distX < 0 && distX > -g.visionRange;
-        if (inCone && distY < 32 && !player.inShadow) {
-          triggerSmoothRespawn();
-          return;
-        }
-        if (Math.abs(pxCenter - (g.x + 12)) < 22 && distY < 32 && player.dashTimer <= 0) {
-          triggerSmoothRespawn();
-          return;
+      // Continuously record safe ground spots (solid platform, away from edges, not exposed)
+      if (
+        player.onGround &&
+        standingPlatform &&
+        standingPlatform.type === 'solid' &&
+        player.inShadow &&
+        player.x > standingPlatform.x + 12 &&
+        player.x + player.w < standingPlatform.x + standingPlatform.w - 12
+      ) {
+        const lastSaved = player.safeHistory[player.safeHistory.length - 1];
+        if (!lastSaved || Math.hypot(player.x - lastSaved.x, player.y - lastSaved.y) > 18) {
+          player.safeHistory.push({ x: player.x, y: player.y });
+          if (player.safeHistory.length > 3) player.safeHistory.shift();
         }
       }
 
-      for (const sp of levelData.spikes) {
-        if (
-          player.x + player.w - 4 > sp.x &&
-          player.x + 4 < sp.x + sp.w &&
-          player.y + player.h > sp.y + 3 &&
-          player.y < sp.y + sp.h
-        ) {
+      if (player.invulnTimer <= 0) {
+        if (exposed && player.dashTimer <= 0) {
           triggerSmoothRespawn();
           return;
+        }
+
+        for (const g of levelData.guards) {
+          g.x += g.vx;
+          if (g.x <= g.minX || g.x >= g.maxX) g.vx *= -1;
+          const dir = Math.sign(g.vx) || 1;
+          const distX = pxCenter - (g.x + 12);
+          const distY = Math.abs(pyCenter - (g.y + 18));
+
+          const inCone = dir > 0 ? distX > 0 && distX < g.visionRange : distX < 0 && distX > -g.visionRange;
+          if (inCone && distY < 32 && !player.inShadow) {
+            triggerSmoothRespawn();
+            return;
+          }
+          if (Math.abs(pxCenter - (g.x + 12)) < 22 && distY < 32 && player.dashTimer <= 0) {
+            triggerSmoothRespawn();
+            return;
+          }
+        }
+
+        for (const sp of levelData.spikes) {
+          if (
+            player.x + player.w - 4 > sp.x &&
+            player.x + 4 < sp.x + sp.w &&
+            player.y + player.h > sp.y + 3 &&
+            player.y < sp.y + sp.h
+          ) {
+            triggerSmoothRespawn();
+            return;
+          }
+        }
+      } else {
+        // Still move guards during brief spawn grace
+        for (const g of levelData.guards) {
+          g.x += g.vx;
+          if (g.x <= g.minX || g.x >= g.maxX) g.vx *= -1;
         }
       }
 
@@ -1101,18 +1182,6 @@
         ctx.fill();
       }
 
-      for (const cp of levelData.checkpoints) {
-        if (cp.x < camera.x - 100 || cp.x > camera.x + viewW + 100) continue;
-        ctx.fillStyle = cp.activated ? '#34d399' : 'rgba(52, 211, 153, 0.25)';
-        ctx.beginPath();
-        ctx.moveTo(cp.x + 12, cp.y + 10);
-        ctx.lineTo(cp.x + 20, cp.y + 24);
-        ctx.lineTo(cp.x + 12, cp.y + 38);
-        ctx.lineTo(cp.x + 4, cp.y + 24);
-        ctx.closePath();
-        ctx.fill();
-      }
-
       for (const p of levelData.platforms) {
         if (p.x + p.w < camera.x - 100 || p.x > camera.x + viewW + 100) continue;
 
@@ -1214,7 +1283,7 @@
 
       if (!player.respawning || player.respawnTimer % 3 !== 0) {
         ctx.save();
-        ctx.globalAlpha = player.respawning ? 0.55 : player.inShadow ? 0.88 : 1;
+        ctx.globalAlpha = player.respawning ? 0.55 : player.invulnTimer > 0 && time % 6 < 3 ? 0.65 : player.inShadow ? 0.88 : 1;
 
         ctx.strokeStyle = '#062c26';
         ctx.lineWidth = 6;
